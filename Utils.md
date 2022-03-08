@@ -47,7 +47,7 @@ Name | Value | Derived From
 
 Name | Value | Derived From
 -|-|-
-THICKNESS | 40
+`THICKNESS` | 40
 
 # General Utility
 
