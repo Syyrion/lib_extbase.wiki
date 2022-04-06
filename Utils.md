@@ -247,7 +247,7 @@ These functions return true if their condition is met, false otherwise.
 
 This class is mainly used to streamline the process of adding parameters to classes. Takes care of setter and getter functions and default values. This class is allowed to copy itself and will create a hierarchy of default values with a cascading effect.
 
-* `Discrete:new(init, def, form)`  
+* `Discrete:new(init, def, filter)`  
   Creates a new Discrete class with value `<init>`, definition function `<def>`, and filter `<filter>`. This function can be used on an already existing class instance.
 
 * `Discrete:set(val)`  
