@@ -5,3 +5,4 @@
 * [Home](Home)
 * [Utils](Utils)
 * [Common](Common)
+* [Depreciations](Depreciations)

@@ -4,5 +4,5 @@ Features that are depreciated are no longer fully supported. To give time for pa
 
 ## Log
 
-* `verifyShape()` from `utils.lua`.
+* `verifyShape`, `squareWave`, `triangleWave`, and `sawtoothWave` from `utils.lua`.
   * Support expires 12/31/2022.
