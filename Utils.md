@@ -57,25 +57,25 @@ Name | Value | Derived From
 These functions return true if their condition is met, false otherwise.  
 
 ### Types
-* `Filter.IS_NIL(val)`  
-* `Filter.IS_NUMBER(val)`  
-* `Filter.IS_STRING(val)`  
-* `Filter.IS_BOOLEAN(val)`  
-* `Filter.IS_TABLE(val)`  
-* `Filter.IS_FUNCTION(val)`  
-* `Filter.IS_THREAD(val)`  
-* `Filter.IS_USERDATA(val)`  
+* `Filter.NIL(val)`  
+* `Filter.NUMBER(val)`  
+* `Filter.STRING(val)`  
+* `Filter.BOOLEAN(val)`  
+* `Filter.TABLE(val)`  
+* `Filter.FUNCTION(val)`  
+* `Filter.THREAD(val)`  
+* `Filter.USERDATA(val)`  
 ### Numeric
-* `Filter.IS_POSITIVE(val)`  
-* `Filter.IS_NON_NEGATIVE(val)`  
-* `Filter.IS_NEGATIVE(val)`  
-* `Filter.IS_NON_POSITIVE(val)`  
-* `Filter.IS_NON_ZERO(val)`  
-* `Filter.IS_INTEGER(val)`  
-* `Filter.IS_NON_ZERO_INTEGER(val)`  
-* `Filter.IS_WHOLE(val)`  
-* `Filter.IS_NATURAL(val)`  
-* `Filter.IS_SIDE_COUNT(val)`  
+* `Filter.POSITIVE(val)`  
+* `Filter.NON_NEGATIVE(val)`  
+* `Filter.NEGATIVE(val)`  
+* `Filter.NON_POSITIVE(val)`  
+* `Filter.NON_ZERO(val)`  
+* `Filter.INTEGER(val)`  
+* `Filter.NON_ZERO_INTEGER(val)`  
+* `Filter.WHOLE(val)`  
+* `Filter.NATURAL(val)`  
+* `Filter.SIDE_COUNT(val)`  
 
 # General Utility
 
