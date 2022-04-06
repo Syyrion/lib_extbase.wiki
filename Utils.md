@@ -6,6 +6,9 @@ The file `utils.lua` contains a variety of general purpose functions and constan
   - [Dimension Constants](#dimension-constants)
   - [Time Constants](#time-constants)
   - [Other Constants](#other-constants)
+- [Filters](#filters)
+    - [Types](#types)
+    - [Numeric](#numeric)
 - [General Utility](#general-utility)
 - [Waves](#waves)
 - [Dimensions](#dimensions)
@@ -49,10 +52,44 @@ Name | Value | Derived From
 -|-|-
 `THICKNESS` | 40
 
+# Filters
+
+These functions return true if their condition is met, false otherwise.  
+
+### Types
+* `Filter.IS_NIL(val)`  
+* `Filter.IS_NUMBER(val)`  
+* `Filter.IS_STRING(val)`  
+* `Filter.IS_BOOLEAN(val)`  
+* `Filter.IS_TABLE(val)`  
+* `Filter.IS_FUNCTION(val)`  
+* `Filter.IS_THREAD(val)`  
+* `Filter.IS_USERDATA(val)`  
+### Numeric
+* `Filter.IS_POSITIVE(val)`  
+* `Filter.IS_NON_NEGATIVE(val)`  
+* `Filter.IS_NEGATIVE(val)`  
+* `Filter.IS_NON_POSITIVE(val)`  
+* `Filter.IS_NON_ZERO(val)`  
+* `Filter.IS_INTEGER(val)`  
+* `Filter.IS_NON_ZERO_INTEGER(val)`  
+* `Filter.IS_WHOLE(val)`  
+* `Filter.IS_NATURAL(val)`  
+* `Filter.IS_SIDE_COUNT(val)`  
+
 # General Utility
 
 * `__NOP(...)`  
   No operation function. Returns all values passed to it.
+
+* `__NIL(...)`  
+  Similar to `__NOP` but doesn't return anything.
+
+* `__TRUE(...)`  
+  A function that always returns true.
+
+* `__FALSE(...)`  
+  A funtion that always returns false.  
 
 * `string.split(str, pattern)`  
   Splits a string with a pattern. The pattern must not contain any captures. Returns an ordered list of strings. An add-on to the string library.
@@ -98,9 +135,6 @@ Name | Value | Derived From
 * `mapValue(i, a, b, c, d)`  
   Takes a value `<i>` between `<a>` and `<b>` and proportionally maps it to a value between `<c>` and `<d>`.
 
-* `verifyShape(shape)`  
-  Takes a number and ensures that it's a valid number of sides. Returns `<shape>` if it is valid. Returns the current level side count if `<shape>` is invalid.
-
 * `fromHSV(h, s, v)`  
   Converts the HSV color space to the RGB color space.
 
@@ -125,15 +159,18 @@ Name | Value | Derived From
 
 # Waves
 
-* `squareWave(x, d)`  
-  A square wave function with period 1 and amplitude 1 at value `<x>` with duty cycle `<d>` ranging from 0 to 1.
+* `Wave.square(x, d)`  
+  A square wave function with period 1 and amplitude 1 at value `<x>` with duty cycle `<d>` ranging from 0 to 1.  
+  **Legacy name:** `squareWave`
 
-* `triangleWave(x, d)`  
+* `Wave.triangle(x, d)`  
   An asymmetrical triangle wave function with period 1 and amplitude 1 at value `<x>`
-  Asymmetry can be adjusted with `<d>` and ranges from 0 to 1. An asymmetry of 1 is equivalent to a sawtooth wave. An asymmetry of 0 is equivalent to a reversed sawtooth wave.
+  Asymmetry can be adjusted with `<d>` and ranges from 0 to 1. An asymmetry of 1 is equivalent to a sawtooth wave. An asymmetry of 0 is equivalent to a reversed sawtooth wave.  
+  **Legacy name:** `triangleWave`
 
-* `sawtoothWave(x)`  
-  A sawtooth wave function with period 1 and amplitude 1 at value `<x>`.
+* `Wave.sawtooth(x)`  
+  A sawtooth wave function with period 1 and amplitude 1 at value `<x>`.  
+  **Legacy name:** `sawtoothWave`
 
 # Dimensions
 
@@ -206,20 +243,12 @@ Name | Value | Derived From
   The composition of the functions `ticksToThickness(th)` and `getIdealDelayInTicks(sides)`.
 
 # Classes
-
-* `__NEW_CLASS_ERROR()`  
-  Triggers an error with the message:  
-  ```
-  [NewClassError] Cannot create a new class from already existing instance.
-  ```
-  Mainly used to prevent already existing class instances from copying themselves by overriding the `new()` function. (Not all classes need to be prohibited from copying themselves.)
-
 ## The Discrete Class
 
 This class is mainly used to streamline the process of adding parameters to classes. Takes care of setter and getter functions and default values. This class is allowed to copy itself and will create a hierarchy of default values with a cascading effect.
 
 * `Discrete:new(init, def, form)`  
-  Creates a new Discrete class with value `<init>`, definition function `<def>`, and type `<form>`. The type (`<form>`) of the class must be one of the strings: `"boolean"`, `"function"`, `"nil"`, `"number"`, `"string"`, `"table"`, `"thread"`, or `"userdata"`. The value (`<init>`) type and return value type of the definition function (`<def>`) must match the type indicated in `<form>`. This function can be used on an already existing class instance.
+  Creates a new Discrete class with value `<init>`, definition function `<def>`, and filter `<filter>`. This function can be used on an already existing class instance.
 
 * `Discrete:set(val)`  
   Sets the value of class to `<val>`. Setting `<val>` to `nil` or an invalid type will cause the class value to be cleared.
@@ -230,8 +259,11 @@ This class is mainly used to streamline the process of adding parameters to clas
 * `Discrete:rawget()`  
   Gets the raw class value. Ignores inheritance.
 
+* `Discrete:filter(fn)`
+  Defines the class filter. This should be a function that accepts one argument and returns true or false depending on whether that argument should be accepted or rejected by the `set` function.
+
 * `Discrete:define(fn)`  
-  Defines a class's value to be a function. This function will be called every time the value needs to be assessed. The function provided cannot have any arguments and must always return one and only one value that is of the same type of the class (i.e. if the class is a Discrete Numeric class, the function must return one number).
+  Defines a class's value to be a function. This function will be called every time the value needs to be assessed. The function provided cannot have any arguments. Generally this function should only return one value that satisfies the filter.
 
 * `Discrete:freeze()`  
   Sets the value of the class to be it's closest inherited value. This function is equivalent to running:
