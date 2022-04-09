@@ -12,6 +12,6 @@ This library is an add-on to the base game's library. It contains more functions
     "disambiguator": "library_extbase",
     "name": "extbase",
     "author": "syyrion",
-    "min_version": /* <version number> */
+    "min_version": 1103
 }
 ```
