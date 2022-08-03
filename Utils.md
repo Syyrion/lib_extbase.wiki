@@ -1,4 +1,4 @@
-**List of all utility functions**
+**List of all utility functions.**
 
 The file `utils.lua` contains a variety of general purpose functions and constants. It also contains the Discrete Class.
 

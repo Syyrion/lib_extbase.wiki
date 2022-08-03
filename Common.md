@@ -1,4 +1,4 @@
-**List of common functions**
+**List of common functions.**
 
 These common wall creation functions allow for `cWall` to be overridden without concequence. These functions also have a new separate thickness parameter.
 
