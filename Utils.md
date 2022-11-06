@@ -14,8 +14,10 @@ The file `utils.lua` contains a variety of general purpose functions and constan
 - [Dimensions](#dimensions)
 - [Thickness and Delay](#thickness-and-delay)
 - [Classes](#classes)
-  - [The Discrete Class](#the-discrete-class)
-  - [The Incrementer Class](#the-incrementer-class)
+  - [Cascade](#cascade)
+    - [CascadeChain](#cascadechain)
+  - [Channel](#channel)
+  - [Incrementer](#incrementer)
 
 
 # Constants
@@ -243,36 +245,67 @@ These functions return true if their condition is met, false otherwise.
   The composition of the functions `ticksToThickness(th)` and `getIdealDelayInTicks(sides)`.
 
 # Classes
-## The Discrete Class
+
+## Cascade
 
 This class is mainly used to streamline the process of adding parameters to classes. Takes care of setter and getter functions and default values. This class is allowed to copy itself and will create a hierarchy of default values with a cascading effect.
 
-* `Discrete:new(init, def, filter)`  
-  Creates a new Discrete class with value `<init>`, definition function `<def>`, and filter `<filter>`. This function can be used on an already existing class instance.
+* `Cascade.new(filter, init, def)`  
+  Initializes a new CascadeChain class. The `<filter>` is a function used to verify whether input values are correct. The parameter `<init>` is the CascadeChain's default value (should be consistent with the filter). The get function can be exchanged with a different function `<def>`. This function can take a `self` argument and must return one and only one value that is consitent with the filter.
 
-* `Discrete:set(val)`  
+### CascadeChain
+
+* `CascadeChain:new(init, def)`  
+  Creates a new CascadeChain class with value `<init>`, definition function `<def>`.
+
+* `CascadeChain:set(val)`  
   Sets the value of class to `<val>`. Setting `<val>` to `nil` or an invalid type will cause the class value to be cleared.
 
-* `Discrete:get()`  
+* `CascadeChain:get()`  
   Gets the class value. If the class has no value, the function will return the superclass value.
 
-* `Discrete:rawget()`  
+* `CascadeChain:rawget()`  
   Gets the raw class value. Ignores inheritance.
 
-* `Discrete:filter(fn)`
-  Defines the class filter. This should be a function that accepts one argument and returns true or false depending on whether that argument should be accepted or rejected by the `set` function.
+* `CascadeChain:define(fn)`  
+  Defines a class's value to be a function. This function will be called every time the value needs to be assessed. (Function should be as described in previous section.)
 
-* `Discrete:define(fn)`  
-  Defines a class's value to be a function. This function will be called every time the value needs to be assessed. The function provided cannot have any arguments. Generally this function should only return one value that satisfies the filter.
-
-* `Discrete:freeze()`  
+* `CascadeChain:freeze()`  
   Sets the value of the class to be it's closest inherited value. This function is equivalent to running:
     ```lua
-    Discrete:set(nil)
-    Discrete:set(Discrete:get())
+    CascadeChain:set(nil)
+    CascadeChain:set(CascadeChain:get())
     ```
 
-## The Incrementer Class
+## Channel
+
+The Channel class is a special cascading class designed to handle colors.
+
+* `Channel:setcolor(r, g, b)`  
+  Sets the red, green, and blue channels. The alpha channel is untouched.
+
+* `Channel:sethsv(h, s, v)`  
+  Sets the red, green, and blue channels using the HSV color space. The alpha channel is untouched.
+
+* `Channel:setalpha(a)`  
+  Sets the alpha channel.
+
+* `Channel:set(r, g, b, a)`  
+  Sets the red, green, blue, and alpha channels.
+
+* `Channel:get()`  
+  Returns the red, green, blue, and alpha channels in that order.
+
+* `Channel:rawget()`  
+  Same as above but ignores inheritance.
+
+* `Channel:define(fn)`  
+  Defines the color to a function. The function is allowed to take arguments which can be set when calling `Cascade:get()`. The function must return 4 numbers for red, green, blue, and alpha. Returning anything else is undefined behavior.
+
+* `Channel:freeze()`  
+  Sets the channel to its closest inherited values.
+
+## Incrementer
 
 This class is used to increment values over time. A starting value, target value, and the number of steps to take to reach the target value are used to increment or decrement values. 
 
