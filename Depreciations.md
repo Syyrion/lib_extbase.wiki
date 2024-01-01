@@ -4,9 +4,4 @@ Features that are depreciated are no longer fully supported. To give time for pa
 
 ## Unsupported
 * The `Discrete` class.
-
-## To Be Removed
 * `verifyShape`, `squareWave`, `triangleWave`, and `sawtoothWave` from `utils.lua`.
-  * Support expires on 12/31/2022.
-
-## Removed
